@@ -1,0 +1,43 @@
+name: Vigil
+version: '${version}'
+main: com.example.vigil.VigilPlugin
+api-version: '1.21'
+description: 'Наблюдение за игроками для администрации: телепорт, ваниш, подсветка цели, следование и заявки из чата'
+authors: [MultiTool]
+commands:
+  spec:
+    description: Начать наблюдение за игроком
+    usage: /spec <игрок> | /spec follow | /spec stop
+    aliases: [spectate, watch]
+    permission: vigil.spec
+  specstop:
+    description: Завершить наблюдение
+    usage: /specstop
+    aliases: [specoff, unwatch]
+    permission: vigil.spec
+  vigil:
+    description: Управление плагином Vigil
+    usage: /vigil reload
+    permission: vigil.reload
+permissions:
+  vigil.spec:
+    description: Доступ к наблюдению за игроками
+    default: op
+  vigil.notify:
+    description: Получать уведомления о просьбах понаблюдать
+    default: op
+  vigil.request:
+    description: Разрешает звать администрацию через чат
+    default: true
+  vigil.exempt:
+    description: Игрока с этим правом нельзя взять под наблюдение
+    default: false
+  vigil.bypass:
+    description: Игнорировать иммунитет vigil.exempt
+    default: op
+  vigil.seevanished:
+    description: Видеть скрывшихся наблюдателей в списке игроков
+    default: op
+  vigil.reload:
+    description: Перезагрузка конфигурации командой /vigil reload
+    default: op
